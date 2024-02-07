@@ -1,19 +1,3 @@
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Code style: snakefmt](https://img.shields.io/badge/code%20style-snakefmt-000000.svg)](https://github.com/snakemake/snakefmt)
-
-[<img src="(https://github.com/The-Bevilacqua-Lab/variantfoldrna/blob/main/static/variantfoldrna_logo.png?raw=true)">](https://github.com/The-Bevilacqua-Lab/variantfoldrna/blob/main/static/variantfoldrna_logo.png?raw=true)
-
-VariantFoldRNA is a [Snakemake](https://snakemake.readthedocs.io/en/stable/) pipeline for predicting SNPs that alter RNA structure (riboSNitches) transcriptome-wide.
-
-## Table of Contents
-- [Installation](#installation)
-- [Quickstart Guide](#quickstart-guide)
-  - [Predicting riboSNitches for natural variants](#predicting-ribosnitches-from-natural-variants)
-  - [Predicting riboSNitches for synthetic variants](#predicting-ribosnitches-from-synthetic-variants)
-  - [Predicting riboSNitches at different temperatures](#predicting-ribosnitches-at-different-temperatures)
-- [Command Line Options](#command-line-options)
-- [Trouble Shooting](#trouble-shooting)
-
 ## Installation 
 There are only two dependencies for VariantFoldRNA: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
 
