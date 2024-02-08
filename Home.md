@@ -1,16 +1,16 @@
 ## Installation 
-There are only two dependencies for VariantFoldRNA: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
+VariantFoldRNA only has two dependencies: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
 
-Once you have snakemake and singularity installed, he easiest way to install MutaFoldRNA is via pip:
+Once you have snakemake and singularity installed, he easiest way to install VariantFoldRNA is via pip:
 
 ```bash
-pip install mutafoldrna
+pip install variantfoldrna
 ```
-You can also install MutaFoldRNA from source:
+You can also install VariantFoldRNA from source:
 
 ```bash
-git clone https://github.com/The-Bevilacqua-Lab/mutafoldrna.git
-cd mutafoldrna
+git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
+cd variantfoldrna
 pip install .
 ```
 
