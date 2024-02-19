@@ -1,5 +1,5 @@
 ## Introduction
-The VariantFoldRNA tool is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
+The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
 
 ## Installation 
 VariantFoldRNA only has two dependencies: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
