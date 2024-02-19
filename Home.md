@@ -13,7 +13,12 @@ pip install .
 ```
 
 ## Pipeline Inputs 
-The three inputs needed to run VariantFoldRNA are a reference genome in FASTA format, a GFF3 file containing the gene model, and a VCF file containing the variants for which you would like to predict riboSNitches. At this time, the input files must be uncompressed. Examples of those three files for yeast can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
+The three inputs needed to run VariantFoldRNA are:
+*  FASTA file containing the reference genome
+*  GFF3 file containing the gene model
+*  VCF file containing the variants for which you would like to predict riboSNitches. 
+
+At this time, the input files must be uncompressed. Examples of these files for can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
 ## Quickstart Guide
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
