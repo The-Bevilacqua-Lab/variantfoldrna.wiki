@@ -1,7 +1,10 @@
+## Introduction
+The VariantFoldRNA tool is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
+
 ## Installation 
 VariantFoldRNA only has two dependencies: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
 
-Once you have snakemake and singularity installed, he easiest way to install VariantFoldRNA is via pip:
+Once you have snakemake and singularity installed, the easiest way to install VariantFoldRNA is via pip:
 
 ```bash
 git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
@@ -10,10 +13,13 @@ pip install .
 ```
 
 ## Quickstart Guide
-VariantFoldRNA is built using the Snakemake workflow management system. The good new is that you do not need to know anything about Snakemake to run VariantFoldRNA. The pipeline is designed to be a  command-line tool that generates all of the necessary files needed to run the pipeline. This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for whatever task you are trying to accomplish.
+This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
+
+### Pipeline Inputs 
+The three inputs needed to run VariantFoldRNA are a reference genome in FASTA format, a GFF3 file containing the gene model, and a VCF file containing the variants for which you would like to predict riboSNitches. An example of those three files for yeast can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
 ### Predicting riboSNitches for natural variants
-The three inputs needed to run VariantFoldRNA are a reference genome in FASTA format, a GFF3 file containing transcript annotations, and a VCF file containing the natural variants you want to predict riboSNitches for. An example of those three files for yeast can be found in the `test_data` directory. These files were originally obtaned from ENSEBML and the VCF file was subsetted to just the first 1000 lines. For this example, we will be generating a riboSNitch prediction for each variant in the VCF file. We need to specify which riboSNitch prediction tool we would like to use. Currently, VariantFoldRNA supports SNPfold, RNAsnp, RipRap, and remuRNA. We will use SNPfold for this example. We also need to specify a flanking length for doing the folding of the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Another important thing we should specify is the path to the singularity environments. Since some of the images are rather large (~1 GB), you want to make sure that you specify a path that has enough space to store the images. Additionally, we are going to specify that we wan to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
+on tool we would like to use. Currently, VariantFoldRNA supports SNPfold, RNAsnp, RipRap, and remuRNA. We will use SNPfold for this example. We also need to specify a flanking length for doing the folding of the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Another important thing we should specify is the path to the singularity environments. Since some of the images are rather large (~1 GB), you want to make sure that you specify a path that has enough space to store the images. Additionally, we are going to specify that we wan to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
 
 ```bash
 cwd=$(pwd)
