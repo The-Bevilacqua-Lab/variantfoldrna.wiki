@@ -12,11 +12,11 @@ cd variantfoldrna
 pip install .
 ```
 
+## Pipeline Inputs 
+The three inputs needed to run VariantFoldRNA are a reference genome in FASTA format, a GFF3 file containing the gene model, and a VCF file containing the variants for which you would like to predict riboSNitches. At this time, the input files must be uncompressed. Examples of those three files for yeast can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
+
 ## Quickstart Guide
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
-
-### Pipeline Inputs 
-The three inputs needed to run VariantFoldRNA are a reference genome in FASTA format, a GFF3 file containing the gene model, and a VCF file containing the variants for which you would like to predict riboSNitches. At this time, the input files must be uncompressed. Examples of those three files for yeast can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
 ### Predicting riboSNitches for natural variants
 on tool we would like to use. Currently, VariantFoldRNA supports SNPfold, RNAsnp, RipRap, and remuRNA. We will use SNPfold for this example. We also need to specify a flanking length for doing the folding of the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Another important thing we should specify is the path to the singularity environments. Since some of the images are rather large (~1 GB), you want to make sure that you specify a path that has enough space to store the images. Additionally, we are going to specify that we wan to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
