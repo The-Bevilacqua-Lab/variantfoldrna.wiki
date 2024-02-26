@@ -1,10 +1,14 @@
+<img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="50%">
+
 ## Introduction
-The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
+There are several tools avaliable for predicting if a SNP alters RNA structure. However, applying these tools to large sets of variants is challenging. VariantFoldRNA facilitates genome-wide riboSNitch prediction.
+
+The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself. The pipeline also handles all dependencies. 
 
 ## Installation 
 VariantFoldRNA only has two dependencies: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
 
-Once you have snakemake and singularity installed, the easiest way to install VariantFoldRNA is via pip:
+Once you have Snakemake and singularity installed, the easiest way to install VariantFoldRNA is via pip:
 
 ```bash
 git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
@@ -15,12 +19,12 @@ pip install .
 ## Pipeline Inputs 
 The three inputs needed to run VariantFoldRNA are:
 *  FASTA file containing the reference genome
-*  GFF3 file containing the gene model
-*  VCF file containing the variants for which you would like to predict riboSNitches. 
+*  [GFF3](https://useast.ensembl.org/info/website/upload/gff3.html) file containing the gene model
+*  [VCF](https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/variant-identification-and-analysis/understanding-vcf-format/#:~:text=VCF%20is%20the%20standard%20file,for%20variation%20archives%20like%20EVA.) file containing the variants for which you would like to predict riboSNitches. 
 
-At this time, the input files must be uncompressed. Examples of these files for can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
+At this time, the input files must be uncompressed. Examples of input files can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
-## Quickstart Guide
+## Example Applications
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
 
 ### Predicting riboSNitches for natural variants
