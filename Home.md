@@ -1,14 +1,14 @@
 <img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="50%">
 
 ## Introduction
-There are several tools avaliable for predicting if a SNP alters RNA structure. However, applying these tools to large sets of variants is challenging. VariantFoldRNA facilitates genome-wide riboSNitch prediction.
+There are several tools available for predicting if a SNP alters RNA structure. However, applying these tools to large sets of variants is challenging. VariantFoldRNA facilitates genome-wide riboSNitch prediction.
 
-The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself. The pipeline also handles all dependencies. 
+The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
 
 ## Installation 
-VariantFoldRNA only has two dependencies: [Snakemake](https://snakemake.readthedocs.io/en/stable/) and [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps). 
+VariantFoldRNA utilizes Docker containers to help ensure reproducibility, so you need to have [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps) installed on your system to run the pipeline. 
 
-Once you have Snakemake and singularity installed, the easiest way to install VariantFoldRNA is via pip:
+Once you have singularity installed, the easiest way to install VariantFoldRNA is via pip:
 
 ```bash
 git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
@@ -18,17 +18,26 @@ pip install .
 
 ## Pipeline Inputs 
 The three inputs needed to run VariantFoldRNA are:
-*  FASTA file containing the reference genome
+*  [FASTA](https://en.wikipedia.org/wiki/FASTA_format) file containing the reference genome
 *  [GFF3](https://useast.ensembl.org/info/website/upload/gff3.html) file containing the gene model
 *  [VCF](https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/variant-identification-and-analysis/understanding-vcf-format/#:~:text=VCF%20is%20the%20standard%20file,for%20variation%20archives%20like%20EVA.) file containing the variants for which you would like to predict riboSNitches. 
 
 At this time, the input files must be uncompressed. Examples of input files can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
+## Supported Tools
+Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
+* [SNPfold](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1001074)
+* [RNAsnp](https://onlinelibrary.wiley.com/doi/10.1002/humu.22273)
+* [RemuRNA](https://academic.oup.com/nar/article/41/1/44/1143617?login=true)
+* [RipRap](https://academic.oup.com/nargab/article/2/3/lqaa057/5892759)
+
+If running SNPfold, the output contains additional columns for ensemble diversity and free energy. 
+
 ## Example Applications
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
 
 ### Predicting riboSNitches for natural variants
-Currently, VariantFoldRNA supports SNPfold, RNAsnp, RipRap, and remuRNA. We will use SNPfold for this example. We also need to specify a flanking length for doing the folding of the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Another important thing we should specify is the path to the singularity environments. Since some of the images are rather large (~1 GB), you want to make sure that you specify a path that has enough space to store the images. Additionally, we are going to specify that we wan to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
+We will use SNPfold for this example. We also need to specify a flanking length for doing the folding of the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Another important thing we should specify is the path to the singularity environments. Since some of the images are rather large (~1 GB), you want to make sure that you specify a path that has enough space to store the images. Additionally, we are going to specify that we wan to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
 
 ```bash
 cwd=$(pwd)
