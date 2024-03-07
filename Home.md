@@ -1,6 +1,6 @@
 <img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="50%">
 
-## Introduction
+## Summary
 There are several tools available for predicting if a SNP alters RNA structure. However, applying these tools to large sets of variants is challenging. VariantFoldRNA facilitates genome-wide riboSNitch prediction.
 
 The VariantFoldRNA pipeline is built using the Snakemake workflow management system. If you are not familiar with Snakemake, the good news is you don't need to know anything about it to use VariantFoldRNA! The command-line tool generates all of the necessary Snakemake files along with a bash script to run the pipeline itself.
@@ -33,7 +33,7 @@ Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
 
 If running SNPfold, the output contains additional columns for ensemble diversity and free energy. 
 
-## Example Applications
+## Getting Started
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
 
 ### Predicting riboSNitches for natural variants
