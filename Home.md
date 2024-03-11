@@ -58,8 +58,8 @@ Inside the 'yeast_ribosnitches' directory will be another directory titled 'ribo
 
 ```
 Chrom    Pos    Transcript_pos    Ref    Alt    Flank_left    Flank_right    Gene    Match    Type    Strand    Ref_dG    Alt_dG    Ref_ED    Alt_ED    Score
-I	396	396	C	G	TAACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATA	TCACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTA	YAL069W_mRNA	MATCHED_REF	missense_variant	1	-6.6019.53	-7.30	25.05	0.867172
-I	397	397	U	C	AACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATAC	CACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTAT	YAL069W_mRNA	MATCHED_REF	synonymous_variant	1	-6.9021.90	-6.90	20.27	0.991545
+I	396	396	C	G	TAACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATA	TCACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTA	YAL069W_mRNA	MATCHED_REF	missense_variant	1	-6.60	19.53	-7.30	25.05	0.867172
+I	397	397	U	C	AACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATAC	CACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTAT	YAL069W_mRNA	MATCHED_REF	synonymous_variant	1	-6.90	21.90	-6.90	20.27	0.991545
 ```
 
 You can see that there is a lot going here. Each row is a riboSNitch prediction for each variant. The first few columns are the chromosome, position on the chromosome, the position in the transcript, the reference allele, the alternative allele, the sequence 5' of the variant, the sequence 3' of the varaint, the gene name, whether the reference genome matched the the reference allele in the VCF file, the class of mutation as identified by VEP, whether the variant was on the positive or negative strand, and the score from the riboSNitch prediction tool we used. This file is tab-seperated and can easily be imported into R or excel for further analysis. 
