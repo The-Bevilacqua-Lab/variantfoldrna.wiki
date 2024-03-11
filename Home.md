@@ -1,4 +1,4 @@
-<img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="50%">
+<img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="60%">
 
 ## Summary
 VariantFoldRNA brings together several popular tools for riboSNitch prediction in an automated, scalable, and efficient pipeline to facilitate genome-wide riboSNitch prediction.  
