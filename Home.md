@@ -35,7 +35,7 @@ If running SNPfold, the output contains additional columns for ensemble diversit
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
 
 ### Predicting riboSNitches for natural variants
-We will use SNPfold for this example. We also need to specify a flanking length for folding the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Additionally, we are going to specify that we want to use the canonical and spliced transcripts for our analysis. Also, since we are just interested in generating riboSNitch predictions for the natural variants, we will use the ```--rbsn-only```  flag. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
+We will use SNPfold for this example. We also need to specify a flanking length for folding the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Additionally, we are going to specify that we want to use the canonical and spliced transcripts for our analysis. While there are many more parameters we can specify, we will just use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
 
 ```bash
 cwd=$(pwd)
