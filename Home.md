@@ -22,7 +22,7 @@ The three inputs needed to run VariantFoldRNA are:
 
 At this time, the input files must be uncompressed. Examples of input files can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
-## Supported Tools
+## Supported RiboSNitch Prediction Tools
 Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
 * [SNPfold](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1001074)
 * [RNAsnp](https://onlinelibrary.wiley.com/doi/10.1002/humu.22273)
