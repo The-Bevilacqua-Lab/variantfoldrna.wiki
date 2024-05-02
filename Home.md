@@ -45,8 +45,8 @@ variantfoldrna run \
     --vcf test_data/saccharomyces_cerevisiae_subset.vcf \
     --flank-len 50 \
     --ribosnitch-prediction-tool SNPfold \
-    --tmp-dir tmp_yeast \
-    --out-dir yeast_ribosnitches \
+    --tmp-dir ${cwd}/tmp_yeast \
+    --out-dir ${cwd}/yeast_ribosnitches \
     --canonical \
     --spliced
 ```
