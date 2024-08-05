@@ -26,7 +26,7 @@ At this time, the input files must be uncompressed. Examples of input files can 
 Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
 * [SNPfold](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1001074)
 * [RNAsnp](https://onlinelibrary.wiley.com/doi/10.1002/humu.22273)
-* [RemuRNA](https://academic.oup.com/nar/article/41/1/44/1143617?login=true)
+* [RemuRNA](https://academic.oup.com/nar/article/41/1/44/1143617?login=true)(Note, remuRNA can only be used with the Singularity option)
 * [RipRap](https://academic.oup.com/nargab/article/2/3/lqaa057/5892759)
 
 If running SNPfold, the output contains additional columns for ensemble diversity and free energy. 
