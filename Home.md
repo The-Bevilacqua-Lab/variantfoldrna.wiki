@@ -6,8 +6,13 @@ VariantFoldRNA brings together several popular tools for riboSNitch prediction i
 ## Installation 
 To help ensure reproducibility, VariantFoldRNA relies on several automatically built Conda environments. If you do not have Conda installed on your system, you can follow the instructions [here](https://conda.io/projects/conda/en/latest/user-guide/install/index.html). As an added layer of reproducibility, you also have the option running the Conda environments inside of a Docker container. For that option, ensure that [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps) installed on your system. 
 
-Once you have Conda installed, the easiest way to install VariantFoldRNA is via pip:
+Once you have Conda installed, create a new conda environment called variantfoldrna.
+```bash
+conda create -n variantfoldrna python=3.9 -y
+conda activate variantfoldrna
+```
 
+Next, install VariantFoldRNA via pip:
 ```bash
 git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
 cd variantfoldrna
