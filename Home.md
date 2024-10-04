@@ -20,12 +20,21 @@ pip install .
 ```
 
 ## Pipeline Inputs 
-The three inputs needed to run VariantFoldRNA are:
+VariantFoldRNA has two run modes, a VCF mode and a CSV mode. 
+
+The three inputs needed to run VariantFoldRNA in VCF mode are:
 *  [FASTA](https://en.wikipedia.org/wiki/FASTA_format) file containing the reference genome
 *  [GFF3](https://useast.ensembl.org/info/website/upload/gff3.html) file containing the gene model
-*  [VCF](https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/variant-identification-and-analysis/understanding-vcf-format/#:~:text=VCF%20is%20the%20standard%20file,for%20variation%20archives%20like%20EVA.) file containing the variants for which you would like to predict riboSNitches. 
+*  [VCF](https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/variant-identification-and-analysis/understanding-vcf-format/#:~:text=VCF%20is%20the%20standard%20file,for%20variation%20archives%20like%20EVA.) file containing the variants for which you would like to predict riboSNitches. The input VCF file may be compressed in gzip format. 
 
-At this time, the input files must be uncompressed. Examples of input files can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
+For CSV mode, only a CSV file is needed. The CSV file should have the following columns:
+* ID (There should be a separate ID for each SNP)
+* Reference allele
+* Alternative allele
+* RNA sequence 
+* SNP position (This is the 1-based location of the SNP)
+
+Examples of input files can be found in the `test_data` directory. These files were originally obtained from ENSEBML and the VCF file was subsetted to just the first 1000 lines.
 
 ## Supported RiboSNitch Prediction Tools
 Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
