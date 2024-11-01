@@ -14,9 +14,7 @@ conda activate variantfoldrna
 
 Next, install VariantFoldRNA via pip:
 ```bash
-git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
-cd variantfoldrna
-pip install .
+pip3 install variantfoldrna
 ```
 
 ## Pipeline Inputs 
@@ -54,11 +52,11 @@ We will use SNPfold for this example. We also need to specify a flanking length 
 ```bash
 cwd=$(pwd)
 variantfoldrna run \
-    --ref-genome ${cwd}/test_data/yeast_ref_genome.fa  \
-    --gff ${cwd}/test_data/yeast_gene_model.gff3 \
-    --vcf test_data/saccharomyces_cerevisiae_subset.vcf \
+    --ref-genome ${cwd}/example_input/yeast_ref_genome.fa  \
+    --gff ${cwd}/example_input/yeast_gene_model.gff3 \
+    --vcf ${cwd}/example_input/saccharomyces_cerevisiae_subset.vcf \
     --flank-len 50 \
-    --ribosnitch-prediction-tool SNPfold \
+    --ribosnitch-prediction-tool SNPfold,Rirap,remuRNA,rnasnp:p-value \
     --tmp-dir ${cwd}/tmp_yeast \
     --out-dir ${cwd}/yeast_ribosnitches \
     --canonical \
@@ -97,6 +95,10 @@ variantfoldrna run \
     --temp-step 5
 ```
 The results folder will contain a subfolder called `ribosnitch_predictions`. Inside of the `ribosnitch_predictions` contains multiple files, one for each temperature. The file names are formatted as `combined_ribosnitch_predictions_<temperature>.txt`.
+
+## Running the pipeline in CSV mode
+Running the pipeline in CSV mode is very similar to VCF mode except that the only required input is the CSV file. 
+
 
 ## Command Line Options
 ```
