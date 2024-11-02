@@ -52,13 +52,13 @@ We will use SNPfold for this example. We also need to specify a flanking length 
 ```bash
 cwd=$(pwd)
 variantfoldrna run \
-    --ref-genome ${cwd}/example_input/yeast_ref_genome.fa  \
-    --gff ${cwd}/example_input/yeast_gene_model.gff3 \
-    --vcf ${cwd}/example_input/saccharomyces_cerevisiae_subset.vcf \
-    --flank-len 50 \
-    --ribosnitch-prediction-tool SNPfold,Rirap,remuRNA,rnasnp:p-value \
-    --tmp-dir ${cwd}/tmp_yeast \
-    --out-dir ${cwd}/yeast_ribosnitches \
+    --ref-genome=${cwd}/example_input/yeast_ref_genome.fa  \
+    --gff=${cwd}/example_input/yeast_gene_model.gff3 \
+    --vcf=${cwd}/example_input/saccharomyces_cerevisiae_subset.vcf \
+    --flank-len=50 \
+    --ribosnitch-prediction-tool=SNPfold,Riprap,remuRNA,rnasnp:p-value \
+    --tmp-dir=${cwd}/tmp_yeast \
+    --out-dir=${cwd}/yeast_ribosnitches \
     --canonical \
     --spliced
 ```
@@ -69,12 +69,13 @@ This command will run the pipeline and generate a directory called 'yeast_ribosn
 Inside the 'yeast_ribosnitches' directory will be another directory titled 'ribosnitch_predictions'. This folder contains several files, but the most important is 'combined_ribosnitch_predictions_37.0.txt'. Here, the 37.0 refers to the temperature at which we folded the RNA for the riboSNitch predictions. Here is what the first few lines of the file should look like:
 
 ```
-Chrom    Pos    Transcript_pos    Ref    Alt    Flank_left    Flank_right    Gene    Match    Type    Strand    Ref_dG    Alt_dG    Ref_ED    Alt_ED    Score
-I	396	396	C	G	TAACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATA	TCACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTA	YAL069W_mRNA	MATCHED_REF	missense_variant	1	-6.60	19.53	-7.30	25.05	0.867172
-I	397	397	U	C	AACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATAC	CACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTAT	YAL069W_mRNA	MATCHED_REF	synonymous_variant	1	-6.90	21.90	-6.90	20.27	0.991545
+Chrom   Pos     Transcript_pos  Ref     Alt     Flank_left      Flank_right     Gene      Match   Type    Strand  Ref_dG  Ref_ED  Alt_dG  Alt_ED  SNPfold_score   RNAsnp_score      RipRap_score    remuRNA_score
+I       396     62      C       G       TAACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATA        TCACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTA      YAL069W_mRNA      MATCHED_REF     missense_variant        1       -6.60   19.53   -7.30   25.05     0.867172        0.6563  25.192000       2.651
+I       397     63      U       C       AACACACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATAC        CACCCTCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTAT      YAL069W_mRNA      MATCHED_REF     synonymous_variant      1       -6.90   21.90   -6.90   20.27     0.991545        0.9740  2.454000        0.686
+I       402     68      C       U       ACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATACTCACC        TCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTATATACC      YAL069W_mRNA      MATCHED_REF     missense_variant        1       -9.80   9.69    -9.80   9.72      1.000000        1.0000  0.348000        0.010
 ```
 
-You can see that a lot is going on here. Each row is a riboSNitch prediction for each variant. The first few columns are the chromosome, its position on the chromosome, the position in the transcript, the reference allele, the alternative allele, the sequence 5' of the variant, the sequence 3' of the variant, the gene name, whether the reference genome matched the reference allele in the VCF file, the class of mutation as identified by VEP, whether the variant was on the positive or negative strand, and the score from the riboSNitch prediction tool we used. This file is tab-separated and can easily be imported into R or Excel for further analysis. 
+You can see that a lot is going on here. Each row is a riboSNitch prediction for each variant. The first few columns are the chromosome, its position on the chromosome, the position in the transcript, the reference allele, the alternative allele, the sequence 5' of the variant, the sequence 3' of the variant, the gene name, whether the reference genome matched the reference allele in the VCF file, the class of mutation as identified by VEP, whether the variant was on the positive or negative strand, and the scores from the riboSNitch prediction tool we used. This file is tab-separated and can easily be imported into R or Excel for further analysis. 
 
 ### Predicting riboSNitches at different temperatures
 The VariantFoldRNA pipeline has functionality for generating riboSNitch predictions over a range of temperatures. This could be useful for studying riboSNitches that are temperature sensitive. To do this, we need to specify a minimum temperature, a maximum temperature, and a temperature step. The minimum and maximum temperatures should be separated by an '@' symbol. The temperature step is the amount to increase the temperature at each step. Here is an example of what the command would look like:  
@@ -82,24 +83,51 @@ The VariantFoldRNA pipeline has functionality for generating riboSNitch predicti
 ```bash
 cwd=$(pwd)
 variantfoldrna run \
-    --ref-genome ${cwd}/test_data/yeast_ref_genome.fa  \
-    --gff ${cwd}/test_data/yeast_gene_model.gff3 \
-    --vcf test_data/saccharomyces_cerevisiae_subset.vcf \
-    --flank-len 50 \
-    --ribosnitch-prediction-tool SNPfold \
-    --tmp-dir tmp_yeast \
-    --out-dir yeast_ribosnitches \
+    --ref-genome=${cwd}/example_input/yeast_ref_genome.fa  \
+    --gff=${cwd}/example_input/yeast_gene_model.gff3 \
+    --vcf=${cwd}/example_input/saccharomyces_cerevisiae_subset.vcf \
+    --flank-len=50 \
+    --ribosnitch-prediction-tool=SNPfold,Riprap,remuRNA \
+    --tmp-dir=${cwd}/tmp_yeast \
+    --out-dir=${cwd}/yeast_ribosnitches \
     --canonical \
-    --spliced \
-    --temperature 10@40 \
-    --temp-step 5
+    --spliced
+    --temperature=10@40 \
+    --temp-step=5
 ```
 The results folder will contain a subfolder called `ribosnitch_predictions`. Inside of the `ribosnitch_predictions` contains multiple files, one for each temperature. The file names are formatted as `combined_ribosnitch_predictions_<temperature>.txt`.
 
-## Running the pipeline in CSV mode
-Running the pipeline in CSV mode is very similar to VCF mode except that the only required input is the CSV file. 
+### Running the pipeline in CSV mode
+Running the pipeline in CSV mode is very similar to VCF mode, except the only required input is the CSV file. 
+```bash
+cwd=$(pwd)
+variantfoldrna run \
+    --csv=${cwd}/example_input/example_csv_input.csv \
+    --ribosnitch-prediction-tool=SNPfold,Riprap,remuRNA \
+    --tmp-dir=${cwd}/tmp_yeast \
+    --out-dir=${cwd}/yeast_ribosnitches \
+    --canonical \
+    --spliced
+```
+The output should look the same as the input CSV except with extra columns added for the riboSNitch predictions. 
 
+### Specifying paths to conda environments and singularity containers
+Since VariantFoldRNA relies heavily on conda environments, it is a good idea to specify a separate folder to hold these environments since they are in total a few gigabytes. To do so, simply specify a path to the directory with the following flag:
+```bash
+--conda-prefix=<PATH_TO_DIRECTORY>
+```
+Similarally for the singularity container (which is optional), you can specify the location with the following flag:
+```bash
+--singularity-prefix=<PATH_TO_DIRECTORY>
+```
 
+### Running the pipeline on a HPC cluster 
+With VariantFoldRNA, you have the option of running the different processes of the pipeline on an HPC cluster because of the underlying Snakemake framework. When running on a cluster, the `-j' flag specifies the maximum number of jobs to run at at any given time. For example, if your system lets you run 100 jobs at once, you could use `-j=100'. 
+
+To specify how jobs should be submitted to the cluser along with the requested resources, include them after the `--cluster` flag. The example below is for the Slurm scheduler.
+```bash
+--cluster='sbatch --time=10:00:00 --ntasks=1 --mem=8gb --nodes=1'
+```
 ## Command Line Options
 ```
 Usage: variantfoldrna [OPTIONS] COMMAND [ARGS]...                                                                                                      
