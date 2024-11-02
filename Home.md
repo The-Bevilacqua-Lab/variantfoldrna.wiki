@@ -46,6 +46,13 @@ If running SNPfold, the output contains additional columns for ensemble diversit
 ## Getting Started
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
 
+The tutorial below uses sample data from the VariantFoldRNA repository. Before moving on, first, clone the repository:
+```bash
+git clone https://github.com/The-Bevilacqua-Lab/variantfoldrna.git
+cd variantfoldrna
+
+```
+
 ### Predicting riboSNitches for natural variants
 We will use SNPfold for this example. We also need to specify a flanking length for folding the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Additionally, we will specify that we want to use the canonical and spliced transcripts for our analysis. While there are many more parameters we can specify, we will use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
 
