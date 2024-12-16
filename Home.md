@@ -1,15 +1,15 @@
 <img src="https://github.com/The-Bevilacqua-Lab/variantfoldrna/raw/main/static/variantfoldrna_logo.png" width="60%">
 
 ## Summary
-VariantFoldRNA integrates several popular tools for riboSNitch prediction into an automated, scalable, and efficient pipeline to facilitate genome-wide riboSNitch prediction.  
+VariantFoldRNA is a computational pipeline for genome-wide riboSNitch prediction. 
 
 ## Installation 
-To help ensure reproducibility, VariantFoldRNA relies on several automatically built Conda environments. If you do not have Conda installed on your system, follow the instructions [here](https://conda.io/projects/conda/en/latest/user-guide/install/index.html). As an added layer of reproducibility, you also have the option of running the Conda environments inside of a Docker container. For that option, ensure that [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps) is installed on your system. 
+To help ensure reproducibility, VariantFoldRNA relies on several Conda environments that are automatically created. If you do not have Conda installed on your system, follow the instructions [here](https://conda.io/projects/conda/en/latest/user-guide/install/index.html). As an added layer of reproducibility, you also have the option of running the Conda environments inside of a Docker container. For that option, ensure that [singularity](https://sylabs.io/guides/3.7/user-guide/quick_start.html#quick-installation-steps) is installed on your system. 
 
-Once you have Conda installed, create a new Conda environment called variantfoldrna.
+Once you have Conda installed, create a new Conda environment called variantfoldrna_env.
 ```bash
-conda create -n variantfoldrna python=3.9 -y
-conda activate variantfoldrna
+conda create -n variantfoldrna_env python=3.9 -y
+conda activate variantfoldrna_env
 ```
 
 Next, install VariantFoldRNA via pip:
@@ -27,21 +27,21 @@ The three inputs needed to run VariantFoldRNA in VCF mode are:
 
 For CSV mode, only a CSV file is needed. The CSV file should have the following columns:
 * ID (There should be a separate ID for each SNP)
-* Reference allele
-* Alternative allele
+* Reference nucleotide
+* Alternative nucleotide
 * RNA sequence 
 * SNP position (This is the 1-based location of the SNP)
 
 The `example_data` directory contains examples of input files for the pipeline.
 
-## Supported RiboSNitch Prediction Tools
+## Included RiboSNitch Prediction Tools
 Currently, VariantFoldRNA supports four popular riboSNitch prediction tools:
 * [SNPfold](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1001074)
 * [RNAsnp](https://onlinelibrary.wiley.com/doi/10.1002/humu.22273)
 * [remuRNA](https://academic.oup.com/nar/article/41/1/44/1143617?login=true)
 * [Riprap](https://academic.oup.com/nargab/article/2/3/lqaa057/5892759)
 
-If running SNPfold, the output contains additional columns for ensemble diversity and free energy. 
+If running SNPfold, the output contains additional columns for ensemble diversity and ensemble free energy. 
 
 ## Getting Started
 This quickstart guide is meant to help you get the pipeline up and running as quickly as possible for your particular application case of VariantFoldRNA.
@@ -54,7 +54,7 @@ cd variantfoldrna
 ```
 
 ### Predicting riboSNitches for natural variants
-We will use SNPfold for this example. We also need to specify a flanking length for folding the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the variant. Additionally, we will specify that we want to use the canonical and spliced transcripts for our analysis. While there are many more parameters we can specify, we will use the defaults for the rest of the parameters. Note that file paths must be absolute. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like:
+We will use SNPfold for this example. We also need to specify a flanking length for folding the RNA. Here, we will use a flanking length of 50 nucleotides on each side of the SNP. Additionally, we will specify that we want to use the canonical and spliced transcripts for our analysis. While there are many more parameters we can specify, we will just use the defaults for the rest. In the following example, the current working directory is stored in the variable ```cwd``` so you do not have to worry about it. This is what the command for our first example would look like (Note: file paths must be absolute):
 
 ```bash
 cwd=$(pwd)
@@ -82,10 +82,10 @@ I       397     63      U       C       AACACACACGTGCTTACCCTACCACTTTATACCACCACCA
 I       402     68      C       U       ACACGTGCTTACCCTACCACTTTATACCACCACCACATGCCATACTCACC        TCACTTGTATACTGATTTTACGTACGCACACGGATGCTACAGTATATACC      YAL069W_mRNA      MATCHED_REF     missense_variant        1       -9.80   9.69    -9.80   9.72      1.000000        1.0000  0.348000        0.010
 ```
 
-You can see that a lot is going on here. Each row is a riboSNitch prediction for each variant. The first few columns are the chromosome, its position on the chromosome, the position in the transcript, the reference allele, the alternative allele, the sequence 5' of the variant, the sequence 3' of the variant, the gene name, whether the reference genome matched the reference allele in the VCF file, the class of mutation as identified by VEP, whether the variant was on the positive or negative strand, and the scores from the riboSNitch prediction tool we used. This file is tab-separated and can easily be imported into R or Excel for further analysis. 
+In this output file, each row corresponds to a specific SNP. The first few columns are the chromosome, its position on the chromosome, the position in the transcript, the reference nucleotide, the alternative nucleotide, the RNA sequence 5' of the SNP, the RNA sequence 3' of the SNP, the gene ID, a boolean of whether the reference nucleotide of the SNP matched what was found in the reference genome, the class of SNP as identified by VEP, whether the gene the SNP is in is on the positive or negative strand, and the scores from the riboSNitch prediction tools used. This file is tab-separated and can easily be imported into R or Excel for further analysis. 
 
 ### Predicting riboSNitches at different temperatures
-The VariantFoldRNA pipeline has functionality for generating riboSNitch predictions over a range of temperatures. This could be useful for studying riboSNitches that are temperature sensitive. To do this, we need to specify a minimum temperature, a maximum temperature, and a temperature step. The minimum and maximum temperatures should be separated by an '@' symbol. The temperature step is the amount to increase the temperature at each step. Here is an example of what the command would look like:  
+The VariantFoldRNA pipeline has functionality for generating riboSNitch predictions over a range of temperatures. This could be useful for identifying riboSNitches that are conditional on temperature. To do this, we need to specify a minimum temperature, a maximum temperature, and a temperature increment for making the predictions. When specifying a range of temperatures with the `--temperature` flag, the minimum and maximum temperatures should be separated by an '@' symbol. The `--temp-step` flag indicates the temperature increment for temperatures between the minimum and maximum temperatures. The example command below would predict riboSNitches from 10˚C to 40˚C at increments of 5˚C:  
 
 ```bash
 cwd=$(pwd)
@@ -105,7 +105,7 @@ variantfoldrna run \
 The results folder will contain a subfolder called `ribosnitch_predictions`. Inside of the `ribosnitch_predictions` contains multiple files, one for each temperature. The file names are formatted as `combined_ribosnitch_predictions_<temperature>.txt`.
 
 ### Running the pipeline in CSV mode
-Running the pipeline in CSV mode is very similar to VCF mode, except the only required input is the CSV file. 
+When running the pipeline in CSV mode, the only required input is the CSV file. 
 ```bash
 cwd=$(pwd)
 variantfoldrna run \
@@ -119,91 +119,55 @@ variantfoldrna run \
 The output should look the same as the input CSV except with extra columns added for the riboSNitch predictions. 
 
 ### Specifying paths to conda environments and singularity containers
-Since VariantFoldRNA relies heavily on conda environments, it is a good idea to specify a separate folder to hold these environments since they are in total a few gigabytes. To do so, simply specify a path to the directory with the following flag:
+Since VariantFoldRNA relies heavily on conda environments, it is a good idea to specify a separate folder to hold these environments since they are, in total, a few gigabytes. To do so, simply specify a path to the directory with the following flag:
 ```bash
 --conda-prefix=<PATH_TO_DIRECTORY>
 ```
-Similarally for the singularity container (which is optional), you can specify the location with the following flag:
+Similarly, for the Docker (singularity) container (which is optional), you can specify the location with the following flag:
 ```bash
 --singularity-prefix=<PATH_TO_DIRECTORY>
 ```
 
 ### Running the pipeline on a HPC cluster 
-With VariantFoldRNA, you have the option of running the different processes of the pipeline on an HPC cluster because of the underlying Snakemake framework. When running on a cluster, the `-j' flag specifies the maximum number of jobs to run at at any given time. For example, if your system lets you run 100 jobs at once, you could use `-j=100'. 
+With VariantFoldRNA, users have the option of running the different pipeline processes on an HPC cluster because of the underlying Snakemake framework. When running on a cluster, the `-j` flag specifies the maximum number of jobs to run at any given time. For example, if your system lets you run 100 jobs at once, you could use `-j=100`. 
 
-To specify how jobs should be submitted to the cluser along with the requested resources, include them after the `--cluster` flag. The example below is for the Slurm scheduler.
+To specify how jobs should be submitted to the cluster along with the requested resources, include them after the `--cluster` flag. The example below is for the Slurm scheduler.
 ```bash
 --cluster='sbatch --time=10:00:00 --ntasks=1 --mem=8gb --nodes=1'
 ```
 ## Command Line Options
-```
-Usage: variantfoldrna [OPTIONS] COMMAND [ARGS]...                                                                                                      
-                                                                                                                                                        
-                  _              _     __       _     _                                                                                                 
- __ __ __ _  _ _ (_) __ _  _ _  | |_  / _| ___ | | __| | _ _  _ _   __ _                                                                                
- \ V // _` || '_|| |/ _` || ' \ |  _||  _|/ _ \| |/ _` || '_|| ' \ / _` |                                                                               
-  \_/ \__,_||_|  |_|\__,_||_||_| \__||_|  \___/|_|\__,_||_|  |_||_|\__,_|                                                                               
-                                                                                                                                                        
- A pipeline for genome-wide riboSNitch prediction                                                                                                       
-                                                                                                                                                        
-╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ --version             -v        Show the workflow version and exit.                                                                                  │
-│ --path                -p        Show the workflow path and exit.                                                                                     │
-│ --install-completion            Install completion for the current shell.                                                                            │
-│ --show-completion               Show completion for the current shell, to copy it or customize the installation.                                     │
-│ --help                -h        Show this message and exit.                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Commands ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ config                  Show the workflow configuration.                                                                                             │
-│ env                     Access the workflow conda environments.                                                                                      │
-│ info                    Show information about the workflow.                                                                                         │
-│ run                     Run the workflow.                                                                                                            │
-│ script                  Access the workflow scripts.                                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                         
+Since Snakemake is running on the backend of VariantFoldRNA, the same parameters that are used to run Snakemake pipelines can also be used in VariantFoldRNA. The VariantFoldRNA pipeline also includes parameters that are not included in Snakemake. The table below includes the commands specific to VariantFoldRNA. 
 
-```
-```
-Usage: variantfoldrna run [OPTIONS]                                                                                                                    
-                                                                                                                                                        
- Run the workflow.                                                                                                                                      
- All unrecognized arguments are passed onto Snakemake.                                                                                                  
-                                                                                                                                                        
-╭─ Options ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ --config                   FILE     Path to snakemake config file. Overrides existing workflow configuration. [default: None]                        │
-│ --resource        -r       PATH     Additional resources to copy from workflow directory at run time.                                                │
-│ --profile         -p       TEXT     Name of profile to use for configuring Snakemake. [default: None]                                                │
-│ --force           -f                Force the execution of workflow regardless of already created output.                                            │
-│ --dry             -n                Do not execute anything, and display what would be done.                                                         │
-│ --lock            -l                Lock the working directory.                                                                                      │
-│ --dag             -d       PATH     Save directed acyclic graph to file. Must end in .pdf, .png or .svg [default: None]                              │
-│ --cores           -c       INTEGER  Set the number of cores to use. If None will use all cores. [default: None]                                      │
-│ --no-conda                          Do not use conda environments.                                                                                   │
-│ --keep-resources                    Keep resources after pipeline completes.                                                                         │
-│ --keep-snakemake                    Keep .snakemake folder after pipeline completes.                                                                 │
-│ --verbose         -v                Run workflow in verbose mode.                                                                                    │
-│ --help-snakemake  -hs               Print the snakemake help and exit.                                                                               │
-│ --help            -h                Show this message and exit.                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Workflow Configuration ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ --riprap-min-window,--rw                   INTEGER  Minimum window size for RipRap [default: 3]                                                      │
-│ --chromosome,--chrom                       TEXT     Chromosome or chromosomes of interest, separated by commas (should match IDs from the VCF)       │
-│                                                     [default: None]                                                                                  │
-│ --flank-len,--fl                           INTEGER  Number of nucleotides on either side of the SNP for riboSNitch prediction [default: 50]          │
-│ --spliced,--sp                                      Predict riboSNitches in spliced transcripts                                                      │
-│ --temperature,--t                          TEXT     Temperature for RNA folding (in Celsius) [default: 37.0]                                         │
-│ --chunks,--c                               INTEGER  The number of splits of the input files [default: -1]                                            │
-│ --variant-annotation-type,--vat            TEXT     Variant annotation class to use [default: All]                                                   │
-│ --gff                                      PATH     Path to the GFF file [default: none]                                                             │
-│ --vcf                                      PATH     Path to the VCF file [default: none]                                                             │
-│ --csv                                      PATH     Path to the CSV file [default: none]                                                             │
-│ --tmp-dir,--wd                             PATH     Path to the temporary directory [default: none]                                                  │
-│ --ribosnitch-prediction-tool,--rbsn        TEXT     Tool to use for predicting riboSNitches (SNPfold, RipRap, RNAsnp, or remuRNA) [default: SNPfold] │
-│ --ref-genome,--ref                         PATH     Path to the reference genome file [default: none]                                                │
-│ --temp-step,--ts                           FLOAT    Temperature step for RNA folding (in Celsius) [default: 5]                                       │
-│ --canonical,--ct                                    Predict riboSNitches in canonical transcripts                                                    │
-│ --out-dir,--o                              PATH     Path to the output directory [default: none]                                                     │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-```
+### VariantFoldRNA Commands
+
+| Flag                                      | Type     | Description                                                                                                      | Default Value    |
+|-------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------|------------------|
+| `--riprap-min-window`            | INTEGER  | Minimum window size for RipRap                                                                                   | 3                |
+| `--chromosome`                 | TEXT     | Chromosome or chromosomes of interest, separated by commas (should match IDs from the VCF)                        | None             |
+| `--flank-len`                     | INTEGER  | Number of nucleotides on either side of the SNP for riboSNitch prediction                                        | 50               |
+| `--spliced`                       | BOOLEAN     | Predict riboSNitches in spliced transcripts                                                                      |  False                |
+| `--temperature`                  | TEXT     | Temperature for RNA folding (in Celsius)                                                                         | 37.0             |
+| `--chunks`                      | INTEGER  | The number of splits of the input files                                                                           | -1               |
+| `--variant-annotation-type`     | TEXT     | Variant annotation class to use                                                                                  | All              |
+| `--gff`                                   | PATH     | Path to the GFF file                                                                                             | None             |
+| `--vcf`                                   | PATH     | Path to the VCF file                                                                                             | None             |
+| `--csv`                                   | PATH     | Path to the CSV file                                                                                             | None             |
+| `--tmp-dir`                      | PATH     | Path to the temporary directory                                                                                  | None             |
+| `--ribosnitch-prediction-tool`  | TEXT     | Tool to use for predicting riboSNitches (SNPfold, Riprap, RNAsnp, or remuRNA)                                     | SNPfold          |
+| `--ref-genome`                   | PATH     | Path to the reference genome file                                                                                | None             |
+| `--temp-step`                    | FLOAT    | Temperature step for RNA folding (in Celsius)                                                                    | 5                |
+| `--canonical`                     | BOOLEAN   | Predict riboSNitches in canonical transcripts                                                                    | False                 |
+| `--out-dir`    | PATH     | Path to the output directory                                                                                     | None             |
+
+### Useful Snakemake commands
+
+| Flag                        | Type     | Description                                                                                                                                       | Default Value    |
+|-----------------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------|------------------|
+| `--cores`                    | INTEGER  | Set the number of cores to use. If not specified, all available cores will be used.                                                              | None             |
+| `--conda-prefix`             | DIR      | Set the directory in which Conda environments will be stored.                                                                                     | None             |
+| `--use-singularity`          | BOOLEAN  | Run the pipeline from inside a Docker (Singularity) container.                                                                                             | False            |
+| `--singularity-prefix`       | DIR      | Specify a directory to store Singularity images. If not supplied, the `.snakemake` directory is used. Must be used with `--use-singularity`.     | None             |
+
 
 ## Trouble Shooting
 If you encounter any issues with VariantFoldRNA, please open an issue on the GitHub page. 
