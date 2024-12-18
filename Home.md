@@ -140,22 +140,22 @@ Since Snakemake is running on the backend of VariantFoldRNA, the same parameters
 
 | Flag                                      | Type     | Description                                                                                                      | Default Value    |
 |-------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------|------------------|
-| `--riprap-min-window`            | INTEGER  | Minimum window size for RipRap                                                                                   | 3                |
-| `--chromosome`                 | TEXT     | Chromosome or chromosomes of interest, separated by commas (should match IDs from the VCF)                        | None             |
+| `--vcf`                                   | PATH     | Absolute path to the VCF file with the SNPs of interest                                                                                            | None             |
+| `--gff`                                   | PATH     | Absolute path to the GFF file with the gene models                                                                                             | None             |
+| `--ref-genome`                   | PATH     | Absolute path to the FASTA file with the reference genome                                                                                | None             |
+| `--csv`                                   | PATH     | Absolute path to the CSV file (CSV mode only)                                                                                            | None             |
 | `--flank-len`                     | INTEGER  | Number of nucleotides on either side of the SNP for riboSNitch prediction                                        | 50               |
 | `--spliced`                       | BOOLEAN     | Predict riboSNitches in spliced transcripts                                                                      |  False                |
 | `--temperature`                  | TEXT     | Temperature for RNA folding (in Celsius)                                                                         | 37.0             |
-| `--chunks`                      | INTEGER  | The number of splits of the input files                                                                           | -1               |
-| `--variant-annotation-type`     | TEXT     | Variant annotation class to use                                                                                  | All              |
-| `--gff`                                   | PATH     | Path to the GFF file                                                                                             | None             |
-| `--vcf`                                   | PATH     | Path to the VCF file                                                                                             | None             |
-| `--csv`                                   | PATH     | Path to the CSV file                                                                                             | None             |
-| `--tmp-dir`                      | PATH     | Path to the temporary directory                                                                                  | None             |
-| `--ribosnitch-prediction-tool`  | TEXT     | Tool to use for predicting riboSNitches (SNPfold, Riprap, RNAsnp, or remuRNA)                                     | SNPfold          |
-| `--ref-genome`                   | PATH     | Path to the reference genome file                                                                                | None             |
+| `--chunks`                      | INTEGER  | The number of splits of the input files                                                                           | Automatically Determined               |
+| `--ribosnitch-prediction-tool`  | TEXT     | Tool(s) to use for predicting riboSNitches, separated by commas (Options: SNPfold, Riprap, RNAsnp, or remuRNA)                                     | SNPfold          |
 | `--temp-step`                    | FLOAT    | Temperature step for RNA folding (in Celsius)                                                                    | 5                |
-| `--canonical`                     | BOOLEAN   | Predict riboSNitches in canonical transcripts                                                                    | False                 |
-| `--out-dir`    | PATH     | Path to the output directory                                                                                     | None             |
+| `--canonical`                     | BOOLEAN   | Predict riboSNitches in only the canonical transcripts.                                                                    | False                 |
+| `--out-dir`    | PATH     | Absolute path to the output directory                                                                                     | None             |
+| `--tmp-dir`                      | PATH     | Absolute path to the temporary directory                                                                                  | None             |
+| `--variant-annotation-type`     | TEXT     | Variant annotation class/classes to use, separated by commas. For all possible annotation classes, see https://useast.ensembl.org/info/genome/variation/prediction/predicted_data.html. (ex. synonymous_variant,5_prime_UTR_variant).                                                                                  | All              |
+| `--chromosome`                 | TEXT     | Chromosome(s) of interest, separated by commas (should match IDs from the VCF)                        | None             |
+| `--riprap-min-window`            | INTEGER  | Minimum window size for RipRap                                                                                   | 3                |
 
 ### Useful Snakemake commands
 
