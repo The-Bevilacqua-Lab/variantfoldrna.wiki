@@ -112,9 +112,7 @@ variantfoldrna run \
     --csv=${cwd}/example_input/example_csv_input.csv \
     --ribosnitch-prediction-tool=SNPfold,Riprap,remuRNA \
     --tmp-dir=${cwd}/tmp_yeast \
-    --out-dir=${cwd}/yeast_ribosnitches \
-    --canonical \
-    --spliced
+    --out-dir=${cwd}/yeast_ribosnitches
 ```
 The output should look the same as the input CSV except with extra columns added for the riboSNitch predictions. 
 
