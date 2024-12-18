@@ -21,8 +21,8 @@ pip3 install variantfoldrna
 VariantFoldRNA has two run modes: a VCF mode and a CSV mode. 
 
 The three inputs needed to run VariantFoldRNA in VCF mode are:
-*  [FASTA](https://en.wikipedia.org/wiki/FASTA_format) file containing the reference genome
-*  [GFF3](https://useast.ensembl.org/info/website/upload/gff3.html) file containing the gene model
+*  [FASTA](https://en.wikipedia.org/wiki/FASTA_format) file containing the reference genome. 
+*  [GFF3](https://useast.ensembl.org/info/website/upload/gff3.html) file containing the gene models for the reference genome. 
 *  [VCF](https://www.ebi.ac.uk/training/online/courses/human-genetic-variation-introduction/variant-identification-and-analysis/understanding-vcf-format/#:~:text=VCF%20is%20the%20standard%20file,for%20variation%20archives%20like%20EVA.) file containing the variants for which you would like to predict riboSNitches. The input VCF file may be compressed in gzip format. 
 
 For CSV mode, only a CSV file is needed. The CSV file should have the following columns:
