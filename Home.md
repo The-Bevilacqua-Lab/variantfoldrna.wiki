@@ -98,7 +98,7 @@ variantfoldrna run \
     --tmp-dir=${cwd}/tmp_yeast \
     --out-dir=${cwd}/yeast_ribosnitches \
     --canonical \
-    --spliced
+    --spliced \
     --temperature=10@40 \
     --temp-step=5
 ```
