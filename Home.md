@@ -73,7 +73,7 @@ variantfoldrna run \
 
 This command will run the pipeline and generate a directory called 'yeast_ribosnitches'.
 
-Inside the 'yeast_ribosnitches' directory will be another directory titled 'ribosnitch_predictions'. This folder contains several files, but the most important is 'combined_ribosnitch_predictions_37.0.txt'. Here, the 37.0 refers to the temperature at which we folded the RNA for the riboSNitch predictions. Here is what the first few lines of the file should look like:
+Inside the `yeast_ribosnitches` directory will be another directory titled `ribosnitch_predictions`. This folder contains several files, but the most important is `combined_ribosnitch_predictions_37.0.txt`. Here, the 37.0 refers to the temperature at which we folded the RNA for the riboSNitch predictions. Here is what the first few lines of the file should look like:
 
 ```
 Chrom   Pos     Transcript_pos  Ref     Alt     Flank_left      Flank_right     Gene      Match   Type    Strand  Ref_dG  Ref_ED  Alt_dG  Alt_ED  SNPfold_score   RNAsnp_score      RipRap_score    remuRNA_score
@@ -85,7 +85,7 @@ I       402     68      C       U       ACACGTGCTTACCCTACCACTTTATACCACCACCACATGC
 In this output file, each row corresponds to a specific SNP. The first few columns are the chromosome, its position on the chromosome, the position in the transcript, the reference nucleotide, the alternative nucleotide, the RNA sequence 5' of the SNP, the RNA sequence 3' of the SNP, the gene ID, a boolean of whether the reference nucleotide of the SNP matched what was found in the reference genome, the class of SNP as identified by VEP, whether the gene the SNP is in is on the positive or negative strand, and the scores from the riboSNitch prediction tools used. This file is tab-separated and can easily be imported into R or Excel for further analysis. 
 
 ### Predicting riboSNitches at different temperatures
-The VariantFoldRNA pipeline has functionality for generating riboSNitch predictions over a range of temperatures. This could be useful for identifying riboSNitches that are conditional on temperature. To do this, we need to specify a minimum temperature, a maximum temperature, and a temperature increment for making the predictions. When specifying a range of temperatures with the `--temperature` flag, the minimum and maximum temperatures should be separated by an '@' symbol. The `--temp-step` flag indicates the temperature increment for temperatures between the minimum and maximum temperatures. The example command below would predict riboSNitches from 10˚C to 40˚C at increments of 5˚C:  
+The VariantFoldRNA pipeline has functionality for generating riboSNitch predictions over a range of temperatures. This could be useful for identifying riboSNitches that are conditional on temperature. To do this, we need to specify a minimum temperature, a maximum temperature, and a temperature increment for making the predictions. When specifying a range of temperatures with the `--temperature` flag, the minimum and maximum temperatures should be separated by an `@` symbol. The `--temp-step` flag indicates the temperature increment for temperatures between the minimum and maximum temperatures. The example command below would predict riboSNitches from 10˚C to 40˚C at increments of 5˚C:  
 
 ```bash
 cwd=$(pwd)
@@ -119,7 +119,7 @@ variantfoldrna run \
 The output should look the same as the input CSV except with extra columns added for the riboSNitch predictions. 
 
 ### Specifying paths to conda environments and singularity containers
-Since VariantFoldRNA relies heavily on conda environments, it is a good idea to specify a separate folder to hold these environments since they are, in total, a few gigabytes. To do so, simply specify a path to the directory with the following flag:
+Since VariantFoldRNA relies heavily on conda environments, it is a good idea to specify a separate folder to hold these environments since they are, in total, a few gigabytes. To do so, specify a path to the directory with the following flag:
 ```bash
 --conda-prefix=<PATH_TO_DIRECTORY>
 ```
